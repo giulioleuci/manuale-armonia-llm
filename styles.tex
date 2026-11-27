@@ -6,14 +6,21 @@
 		enhanced,
 		breakable, 
 		colback=white,
-		coltitle=white,
-		toptitle=1.2mm,
-		bottomtitle=1.2mm,
-		boxrule=1pt, 
+		coltitle=black,
+		colbacktitle=white,
+		toptitle=1mm,
+		bottomtitle=1mm,
+		boxrule=0pt,
+		frame hidden,
+		borderline west={1.2pt}{0pt}{black!70},
+		borderline north={0.4pt}{0pt}{black!50},
+		sharp corners,
+		titlerule=0.3pt,
+		titlerule style={black!40},
 		separator sign={:},
 		before skip=12pt, 
 		after skip=12pt,
-		fonttitle=\bfseries\large\raggedright
+		fonttitle=\scshape\large\raggedright
 	}
 }
 
@@ -48,10 +55,10 @@
 \newmanualbox{errore}{Errore}{colframe=black!95!white}
 
 % Ambiente per fisica
-\newmanualbox{fisica}{Con la fisica}{colback=black!8!white,colframe=black!50!white,boxrule=0.4pt,fontupper=\small,sharp corners}
+\newmanualbox{fisica}{Con la fisica}{colback=black!4!white,colbacktitle=black!4!white,colframe=black!50!white,fontupper=\small}
 
 % Ambiente per matematica
-\newmanualbox{matematica}{Con la matematica}{colback=black!8!white,colframe=black!50!white,boxrule=0.4pt,fontupper=\small,sharp corners}
+\newmanualbox{matematica}{Con la matematica}{colback=black!4!white,colbacktitle=black!4!white,colframe=black!50!white,fontupper=\small}
 
 % Ambiente per osservazioni
-\newmanualbox{osservazione}{Osservazione}{colback=black!2!white,colframe=black!40!white,boxrule=0.4pt,fontupper=\small\itshape,sharp corners}
+\newmanualbox{osservazione}{Osservazione}{colback=black!2!white,colbacktitle=black!2!white,colframe=black!40!white,fontupper=\small\itshape}
