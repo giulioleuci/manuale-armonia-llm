@@ -1,13 +1,13 @@
 % ============================================================
 % PARTE IV - PROGRESSIONI DI TRIADI
-% CAPITOLO 15 - LE PROGRESSIONI FONDAMENTALI
+% CAPITOLO 15 - LE PROGRESSIONI FONDAMENTALI E DERIVATE
 % ============================================================
 \part{Progressioni di triadi}
 
-\chapter{Le progressioni fondamentali}
+\chapter{Le progressioni fondamentali e derivate}
 \label{chap:progressioni_armoniche}
 
-Funzioni, cadenze e Regola dell'Ottava permettono di armonizzare brevi tratti di basso. Per i tratti lunghi o ripetitivi serve un altro strumento: la \textbf{progressione}, una successione di accordi che si ripete trasposta.
+Funzioni, cadenze e Regola dell'Ottava permettono di armonizzare brevi tratti di basso. Per i tratti lunghi o ripetitivi serve un altro strumento: la \textbf{progressione}, una successione di accordi che si ripete trasposta. Questo capitolo le ordina secondo il \textbf{movimento del basso}, che è il dato da cui si parte quando si armonizza un basso: per ogni movimento c'è una sottosezione con la numerica, la condotta e un esempio realizzato con le sole triadi. Le stesse progressioni con gli accordi di settima sono nel Capitolo \ref{chap:progressioni_settime}, che segue lo stesso ordine sottosezione per sottosezione.
 
 \section{Che cos'è una progressione}
 \label{sec:definizione_progressione}
@@ -32,7 +32,53 @@ Le progressioni danno una soluzione sistematica ai passaggi scalari lunghi, crea
 	Applicare il modello per troppe ripetizioni, per esempio una progressione per quinte discendenti che occupa tre misure intere, rende la musica meccanica e prevedibile. Conviene interrompere la progressione dopo 2-3 cicli e variare: chiudere la frase con una cadenza, cambiare tipo di progressione oppure inserire un accordo di passaggio o una nota pedale. Raramente si superano le 3-4 ripetizioni consecutive dello stesso modello.
 \end{errore}
 
-\section{Progressione per quinte discendenti}
+\subsection{Progressioni fondamentali e derivate}
+\label{subsec:fondamentali_derivate}
+
+\begin{definizione}[Progressione fondamentale e derivata]
+	\label{def:fondamentale_derivata}
+	Una progressione è \textbf{fondamentale} quando il basso ripete sempre lo stesso intervallo (quinte, terze o seconde) e il modello è un solo accordo. È \textbf{derivata} quando il basso alterna due intervalli diversi, per esempio scende di terza e sale di grado: il modello è allora un modulo di due accordi, che si ripete un grado sopra o sotto.
+\end{definizione}
+
+Il basso che sale di quarta e scende di quinta resta sullo stesso intervallo per nome di nota (la quarta ascendente e la quinta discendente portano alla stessa nota): l'alternanza serve solo a tenerlo nella sua estensione, e la progressione è fondamentale. Lo stesso vale per la sesta ascendente, che porta alla stessa nota della terza discendente: il basso che sale di sesta e scende di quinta tocca gli stessi suoni di quello che scende di terza e sale di quarta, ma il salto ampio verso l'acuto suggerisce un'altra numerica (Sottosezione \ref{subsec:der_s6d5}).
+
+Le progressioni derivate nascono quasi tutte da quelle fondamentali. Se in una progressione per quinte un accordo su due passa in primo rivolto, il basso smette di saltare di quinta e comincia ad alternare due intervalli: la successione delle fondamentali è la stessa, cambia solo la linea del basso. Il calcolo che lega il movimento del basso a quello delle fondamentali è nell'Approfondimento \ref{math:rivolti_progressioni}. La tabella riassume le progressioni del capitolo.
+
+\begin{center}
+\small
+\begin{tabular}{p{4.3cm}p{1.5cm}p{4.2cm}p{1.6cm}}
+\toprule
+\textbf{Movimento del basso} & \textbf{Numerica} & \textbf{Fondamentali} & \textbf{Dove} \\
+\midrule
+\multicolumn{4}{l}{\textit{Fondamentali}} \\
+Sale di quarta e scende di quinta & 5 & quinte discendenti & \ref{subsec:progressione_quinte} \\
+Sale di quinta e scende di quarta & 5 & quinte ascendenti & \ref{subsec:progressione_quinte_asc} \\
+Scende di terza & 5 & terze discendenti & \ref{subsec:progressione_terze_disc} \\
+Sale di terza & 5 & terze ascendenti & \ref{subsec:progressione_terze_asc} \\
+Per grado congiunto & 6 / 5 6 & seconde; quarte giù e seconde su & \ref{subsec:progressione_grado} \\
+\midrule
+\multicolumn{4}{l}{\textit{Derivate}} \\
+Scende di terza e sale di quarta & 5 & terze giù, quarte su & \ref{subsec:der_d3s4} \\
+Sale di sesta e scende di quinta & 5 6 & quarte su, terze giù & \ref{subsec:der_s6d5} \\
+Sale di quarta e scende di terza & 5 & quarte su, terze giù & \ref{subsec:der_s4d3} \\
+Scende di terza e sale di grado & 5 & terze giù, seconde su & \ref{subsec:der_d3s2} \\
+Sale di grado e scende di terza & 6 5 & quinte discendenti & \ref{subsec:der_s2d3} \\
+Sale di terza e scende di grado & 5 & terze su, seconde giù & \ref{subsec:der_s3d2} \\
+Scende di grado e sale di terza & 5 6 & quinte ascendenti & \ref{subsec:der_d2s3} \\
+Scende di quarta e sale di grado & 5 & quarte giù, seconde su & \ref{subsec:der_d4s2} \\
+Sale di grado, ogni nota per due movimenti & 5 6 & terze giù, quarte su & \ref{subsec:der_asc56} \\
+Scende di grado legato e sincopato & 6 5 & terze su, quarte giù & \ref{subsec:der_sinc} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Nella pratica scolastica ogni progressione si chiude con una cadenza: dopo due o tre moduli il basso abbandona lo schema e va alla dominante e alla tonica. Negli esempi, tutti in Do maggiore, le stanghette separano i moduli delle progressioni derivate. In una progressione diatonica la triade diminuita sul VII grado compare anche in stato fondamentale, perché la ripetizione del modello la giustifica; per lo stesso motivo la sensibile, che lì non ha funzione di dominante, si può raddoppiare quando la condotta lo richiede (Sezione \ref{sec:progressioni_imitate}).
+
+% ------------------------------------------------------------
+\section{Le progressioni fondamentali}
+\label{sec:progressioni_fondamentali}
+
+\subsection{Quinte discendenti: il basso sale di quarta e scende di quinta}
 \label{subsec:progressione_quinte}
 
 La progressione per quinte discendenti è una delle più naturali del sistema tonale, perché replica il movimento cadenzale V-I su ogni grado della scala. Il basso si muove per quinte discendenti, o quarte ascendenti, e la numerica è 5 su tutti gli accordi.
@@ -54,7 +100,7 @@ La progressione per quinte discendenti è una delle più naturali del sistema to
 	\end{itemize}
 \end{regola}
 
-Nella condotta delle voci tra due accordi in stato fondamentale con basso che salta di quinta, le tre voci superiori si muovono in \textbf{moto contrario} rispetto al basso, oppure conservano una o due note comuni, in modo da evitare quinte e ottave parallele.
+Nella condotta delle voci tra due accordi in stato fondamentale con basso che salta di quinta, le tre voci superiori si muovono in \textbf{moto contrario} rispetto al basso, oppure conservano una o due note comuni, in modo da evitare quinte e ottave parallele. Lo schema a moduli I--IV discendente del Capitolo \ref{chap:moduli} (Sottosezione \ref{subsec:prog_i4d}) è questa stessa progressione, scritta come ripetizione di un modulo di due accordi. Con le settime la progressione diventa la catena di settime (Sottosezione \ref{subsec:sett_quinte_disc}).
 
 \begin{esempio}[Progressione per quinte discendenti in Do maggiore]
 	\label{ex:progressione_quinte_disc}
@@ -70,7 +116,18 @@ Nella condotta delle voci tra due accordi in stato fondamentale con basso che sa
 
 L'ordine dei gradi nella progressione ha una descrizione matematica (Approfondimenti \ref{math:cerchio_quinte} e \ref{math:gruppo_z7}, Appendice \ref{app:approfondimenti}).
 
-\section{Progressione per terze discendenti}
+\subsection{Quinte ascendenti: il basso sale di quinta e scende di quarta}
+\label{subsec:progressione_quinte_asc}
+
+Nella progressione per quinte ascendenti ogni fondamentale sta una quinta sopra la precedente: I - V - II - VI - III - VII - IV. Ogni passaggio è il rovescio di una cadenza, perché va dalla tonica locale verso la sua dominante, e la progressione suona meno conclusiva di quella per quinte discendenti: dopo due o tre passi conviene interromperla con una cadenza. Il basso alterna la quinta ascendente e la quarta discendente, la numerica è 5. La condotta è quella delle quinte discendenti: nota comune tenuta e le altre due voci per grado congiunto, in moto contrario al basso. Il modulo I--V ascendente del Capitolo \ref{chap:moduli} (Sottosezione \ref{subsec:prog_i5a}) è questa progressione. Con le settime non si realizza (Sottosezione \ref{subsec:sett_quinte_asc}).
+
+\begin{esempio}[Progressione per quinte ascendenti in Do maggiore]
+	\label{ex:progressione_quinte_asc}
+	I - V - ii - vi - iii, poi la cadenza IV - V - I.
+	\musica{es_cap15_quinte_asc}
+\end{esempio}
+
+\subsection{Terze discendenti: il basso scende di terza}
 \label{subsec:progressione_terze_disc}
 
 La progressione per terze discendenti ha un movimento più morbido rispetto a quella per quinte.
@@ -88,8 +145,158 @@ La progressione per terze discendenti ha un movimento più morbido rispetto a qu
 	\end{itemize}
 \end{regola}
 
+Due accordi a distanza di terza hanno due note comuni: la condotta più semplice le tiene ferme e muove per grado la sola voce che resta. Con le settime si veda la Sottosezione \ref{subsec:sett_terze_disc}.
+
 \begin{esempio}[Progressione per terze discendenti in Do maggiore]
 	\label{ex:progressione_terze_disc}
 	La sequenza scende attraverso la scala, con una sensazione di dolce malinconia.
 	\musica{es_cap17_02}
+\end{esempio}
+
+\subsection{Terze ascendenti: il basso sale di terza}
+\label{subsec:progressione_terze_asc}
+
+La progressione per terze ascendenti (I - III - V - VII - II - IV - VI) è la più debole delle fondamentali: ogni accordo conserva due note del precedente e ne cambia una sola, che sale di grado, così il movimento armonico è appena percettibile. Si usa per brevi tratti, con il basso che alterna la terza ascendente e la sesta discendente per restare nell'estensione, e si chiude presto con una cadenza. La settima non vi trova risoluzione (Sottosezione \ref{subsec:sett_terze_asc}).
+
+\begin{esempio}[Progressione per terze ascendenti in Do maggiore]
+	\label{ex:progressione_terze_asc}
+	I - iii - V - vii° - ii - IV, poi la cadenza V - I.
+	\musica{es_cap15_terze_asc}
+\end{esempio}
+
+\subsection{Il basso per grado congiunto: catena di seste e 5 6}
+\label{subsec:progressione_grado}
+
+Quando il basso sale o scende per grado congiunto, una successione di triadi in stato fondamentale produce quinte e ottave parallele. La soluzione classica è la \textbf{catena di seste}: ogni nota del basso porta un accordo in primo rivolto (numerica 6), e i raddoppi si alternano da un accordo all'altro, in modo che le due voci che formano la quinta (o l'ottava) con il basso non si muovano parallele. La catena di seste va bene in salita e in discesa; il VII grado, in primo rivolto, è al suo posto naturale.
+
+\begin{esempio}[Catena di seste discendente in Do maggiore]
+	\label{ex:catena_seste_disc}
+	\sigla{I}{6}{} - \sigla{vii°}{6}{} - \sigla{vi}{6}{} - \sigla{V}{6}{} - \sigla{IV}{6}{} - \sigla{iii}{6}{} - \sigla{ii}{6}{}, poi la cadenza V - I.
+	\musica{es_cap15_seste_disc}
+\end{esempio}
+
+\begin{esempio}[Catena di seste ascendente in Do maggiore]
+	\label{ex:catena_seste_asc}
+	\sigla{I}{6}{} - \sigla{ii}{6}{} - \sigla{iii}{6}{} - \sigla{IV}{6}{} - \sigla{V}{6}{} - I.
+	\musica{es_cap15_seste_asc}
+\end{esempio}
+
+Il basso che scende per grado si armonizza anche \textbf{alternando 5 e 6}: Do (5), Si (6), La (5), Sol (6), Fa (5), Mi (6). Le fondamentali sono Do - Sol - La - Mi - Fa - Do, cioè la progressione del basso che scende di quarta e sale di grado (Sottosezione \ref{subsec:der_d4s2}) con un accordo su due in primo rivolto. Il basso che sale per grado con ogni nota tenuta per due movimenti è nella Sottosezione \ref{subsec:der_asc56}, quello che scende legato e sincopato nella Sottosezione \ref{subsec:der_sinc}. Con le settime si veda la Sottosezione \ref{subsec:sett_grado}.
+
+\begin{esempio}[Basso discendente per grado congiunto con 5 e 6 alternati]
+	\label{ex:basso_disc_56}
+	I - \sigla{V}{6}{} - vi - \sigla{iii}{6}{} - IV - \sigla{I}{6}{}, poi la cadenza V - I.
+	\musica{es_cap15_disc56}
+\end{esempio}
+
+% ------------------------------------------------------------
+\section{Le progressioni derivate}
+\label{sec:progressioni_derivate}
+
+Nelle progressioni derivate il basso alterna due intervalli e il modello è un modulo di due accordi. Il Capitolo \ref{chap:moduli} studia i moduli I--IV e I--V come schemi; qui i moduli sono ordinati secondo il movimento del basso, come si incontrano negli esercizi di basso dato. Valgono le regole di condotta delle progressioni a moduli (Regola \ref{reg:condotta_moduli}): il modulo si ripete con la stessa disposizione delle voci, per quanto l'estensione lo permette, e la successione si chiude con una cadenza.
+
+\subsection{Il basso scende di terza e sale di quarta}
+\label{subsec:der_d3s4}
+
+Il basso scende di terza e sale di quarta: Do-La, Re-Si, Mi-Do. Ogni modulo sale di un grado. Con tutti accordi in stato fondamentale (numerica 5) le fondamentali seguono il basso: I - vi, ii - vii°, iii - I. Il primo passaggio di ogni modulo ha due note comuni, il secondo, un salto di quarta, ne ha una. Con le settime: Sottosezione \ref{subsec:sett_d3s4}.
+
+\begin{esempio}[Il basso scende di terza e sale di quarta]
+	\label{ex:der_d3s4}
+	I - vi | ii - vii° | iii - I | IV - V - I.
+	\musica{es_cap15_d3s4}
+\end{esempio}
+
+\subsection{Il basso sale di sesta e scende di quinta}
+\label{subsec:der_s6d5}
+
+Il basso sale di sesta e scende di quinta: Do-La, Re-Si, Mi-Do. Sono gli stessi suoni della sottosezione precedente, ma il basso sale con un salto ampio, e la numerica tipica è \textbf{5 6}: la nota raggiunta con la sesta porta un accordo in primo rivolto. Su La la sesta dà l'accordo di Fa (\sigla{IV}{6}{}), su Si l'accordo di Sol (\sigla{V}{6}{}): le fondamentali diventano I - IV, ii - V, iii - vi, cioè quelle del modulo I--IV ascendente (Sottosezione \ref{subsec:der_s4d3}). Il salto di sesta del basso si compensa con la discesa di quinta che segue. Con le settime: Sottosezione \ref{subsec:sett_s6d5}.
+
+\begin{esempio}[Il basso sale di sesta e scende di quinta (5 6)]
+	\label{ex:der_s6d5}
+	I - \sigla{IV}{6}{} | ii - \sigla{V}{6}{} | iii, poi la cadenza IV - V - I.
+	\musica{es_cap15_s6d5}
+\end{esempio}
+
+\subsection{Il basso sale di quarta e scende di terza}
+\label{subsec:der_s4d3}
+
+Il basso sale di quarta e scende di terza: Do-Fa, Re-Sol, Mi-La. Ogni modulo sale di un grado, la numerica è 5. È lo schema I--IV ascendente del Capitolo \ref{chap:moduli}, realizzato negli Esempi \ref{ex:prog_i4a_dia} (non modulante) e \ref{ex:prog_i4a_rea} (modulante); la versione con le settime è nella Sottosezione \ref{subsec:sett_s4d3}.
+
+\subsection{Il basso scende di terza e sale di grado}
+\label{subsec:der_d3s2}
+
+Il basso scende di terza e sale di grado: Do-La, Si-Sol, La-Fa. Ogni modulo scende di un grado, la numerica è 5 e le fondamentali seguono il basso: I - vi, vii° - V, vi - IV. Nel primo passaggio di ogni modulo restano due note comuni; nel secondo, un passo di grado del basso tra due stati fondamentali, bisogna controllare quinte e ottave parallele con il basso: si evitano con il moto contrario oppure, come nell'esempio, raddoppiando note diverse nei due accordi. Con le settime la numerica diventa 5 7: Sottosezione \ref{subsec:sett_d3s2}.
+
+\begin{esempio}[Il basso scende di terza e sale di grado]
+	\label{ex:der_d3s2}
+	I - vi | vii° - V | vi - IV | V - I.
+	\musica{es_cap15_d3s2}
+\end{esempio}
+
+\subsection{Il basso sale di grado e scende di terza}
+\label{subsec:der_s2d3}
+
+Il basso sale di grado e scende di terza: Mi-Fa, Re-Mi, Do-Re. Ogni modulo scende di un grado. La numerica è \textbf{6 5}: la prima nota del modulo porta un accordo in primo rivolto, la seconda uno stato fondamentale. Le fondamentali sono Do - Fa - Si - Mi - La - Re - Sol - Do: è la progressione per quinte discendenti con un accordo su due in primo rivolto, la stessa idea dell'Esempio \ref{ex:progressione_quinte_disc}. Il basso, invece di saltare, procede per piccoli intervalli. Con le settime la numerica diventa 6/5 5: Sottosezione \ref{subsec:sett_s2d3}.
+
+\begin{esempio}[Il basso sale di grado e scende di terza (6 5)]
+	\label{ex:der_s2d3}
+	\sigla{I}{6}{} - IV | \sigla{vii°}{6}{} - iii | \sigla{vi}{6}{} - ii | \sigla{V}{6}{} - I.
+	\musica{es_cap15_s2d3}
+\end{esempio}
+
+\subsection{Il basso sale di terza e scende di grado}
+\label{subsec:der_s3d2}
+
+Il basso sale di terza e scende di grado: Do-Mi, Re-Fa, Mi-Sol. Ogni modulo sale di un grado. Con la numerica 5 le fondamentali seguono il basso: I - iii, ii - IV, iii - V. Il primo passaggio del modulo ha due note comuni, il secondo è un passo di grado tra due stati fondamentali, da condurre in moto contrario. Con le settime la seconda nota del modulo porta un accordo di settima in secondo rivolto (Sottosezione \ref{subsec:sett_s3d2}).
+
+\begin{esempio}[Il basso sale di terza e scende di grado]
+	\label{ex:der_s3d2}
+	I - iii | ii - IV | iii - V | I.
+	\musica{es_cap15_s3d2}
+\end{esempio}
+
+\subsection{Il basso scende di grado e sale di terza}
+\label{subsec:der_d2s3}
+
+Il basso scende di grado e sale di terza: Do-Si, Re-Do, Mi-Re. Ogni modulo sale di un grado. La numerica è \textbf{5 6}: sul Si l'accordo di Sol in primo rivolto, sul Do l'accordo di La minore, sul Re la triade diminuita. Le fondamentali sono Do - Sol - Re - La - Mi - Si: la progressione per quinte ascendenti (Sottosezione \ref{subsec:progressione_quinte_asc}) con un accordo su due in primo rivolto. Con le settime non si realizza: Sottosezione \ref{subsec:sett_d2s3}.
+
+\begin{esempio}[Il basso scende di grado e sale di terza (5 6)]
+	\label{ex:der_d2s3}
+	I - \sigla{V}{6}{} | ii - \sigla{vi}{6}{} | iii - \sigla{vii°}{6}{} | V - I.
+	\musica{es_cap15_d2s3}
+\end{esempio}
+
+\subsection{Il basso scende di quarta e sale di grado}
+\label{subsec:der_d4s2}
+
+Il basso scende di quarta e sale di grado: Do-Sol, La-Mi, Fa-Do. Ogni modulo scende di una terza. La numerica è 5 e le fondamentali seguono il basso: I - V, vi - iii, IV - I. È la progressione del celebre Canone di Pachelbel. Il salto di quarta discendente porta con sé una nota comune, il passo di grado ascendente si conduce con il soprano in moto contrario al basso. Se a ogni seconda nota del modulo si sostituisce la nota una terza sopra con l'accordo in primo rivolto, si ottiene il basso che scende per grado con 5 e 6 alternati (Esempio \ref{ex:basso_disc_56}). Con le settime preparate non si realizza: Sottosezione \ref{subsec:sett_d4s2}.
+
+\begin{esempio}[Il basso scende di quarta e sale di grado]
+	\label{ex:der_d4s2}
+	I - V | vi - iii | IV - I | V - I.
+	\musica{es_cap15_d4s2}
+\end{esempio}
+
+\subsection{Il basso sale di grado, ogni nota per due movimenti (5 6)}
+\label{subsec:der_asc56}
+
+Il basso sale per grado congiunto e ogni nota dura due movimenti: sul primo porta la triade in stato fondamentale (5), sul secondo, a basso fermo, l'accordo in primo rivolto (6). Sul Do si ha I - \sigla{vi}{6}{}, sul Re ii - \sigla{vii°}{6}{}, sul Mi iii - \sigla{I}{6}{}. Il passaggio da 5 a 6 si fa con la sola voce che ha la quinta, che sale di grado alla sesta; le altre tengono. È la \textbf{progressione 5 6 ascendente}: il passaggio per la sesta evita le quinte parallele che due triadi in stato fondamentale per grado congiunto produrrebbero. Le fondamentali (Do - La - Re - Si - Mi - Do) sono quelle del basso che scende di terza e sale di quarta (Sottosezione \ref{subsec:der_d3s4}). Con le settime la numerica diventa 5 6/5: Sottosezione \ref{subsec:sett_asc56}.
+
+\begin{esempio}[Il basso sale di grado, ogni nota per due movimenti (5 6)]
+	\label{ex:der_asc56}
+	I - \sigla{vi}{6}{} | ii - \sigla{vii°}{6}{} | iii - \sigla{I}{6}{} | IV - V - I. Le note comuni del basso sono legate.
+	\musica{es_cap15_asc56}
+\end{esempio}
+
+\subsection{Il basso scende per grado legato e sincopato}
+\label{subsec:der_sinc}
+
+Nei \textbf{bassi legati sincopati} discendenti ogni nota del basso entra sul tempo debole ed è legata, oltre la stanghetta, al tempo forte seguente; poi scende di grado. Sul tempo debole la nota porta un accordo in primo rivolto (6); sul tempo forte il basso tiene e le voci superiori cambiano accordo. Con le sole triadi il tempo forte porta uno stato fondamentale (5): sul Mi \sigla{I}{6}{} - iii, sul Re \sigla{vii°}{6}{} - ii, sul Do \sigla{vi}{6}{} - I. È il rovescio della progressione 5 6: la nota del basso porta prima il 6 e poi il 5.
+
+La forma più comune dei bassi sincopati però è quella con le settime: sul tempo forte la nota legata diventa la settima di un accordo in terzo rivolto (4/2 o semplicemente 2), che risolve scendendo sulla sesta seguente. Quella realizzazione, con le fondamentali per quinte discendenti, è nella Sottosezione \ref{subsec:sett_sinc}.
+
+\begin{esempio}[Bassi legati sincopati discendenti con triadi (6 5)]
+	\label{ex:der_sinc}
+	\sigla{I}{6}{} | iii - \sigla{vii°}{6}{} | ii - \sigla{vi}{6}{} | I - \sigla{V}{6}{} | I. Ogni nota del basso è legata oltre la stanghetta.
+	\musica{es_cap15_sinc}
 \end{esempio}

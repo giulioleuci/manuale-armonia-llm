@@ -327,11 +327,12 @@ def render_satb_snippet(chords, out_path, nacc=0, caps=None, dx=70, arrows=True,
 
     c = canvas.Canvas(out_path, pagesize=(total_width, total_height))
     ytop = total_height
-    for k, ((cs, cc, mm), d) in enumerate(zip(_righe(chords, caps, marks, righe), dxs)):
+    for k, ((cs, cc, mm), d, (i0, i1)) in enumerate(zip(_righe(chords, caps, marks, righe), dxs, righe)):
         ytop -= top_margin
         xr = min(x1, xfirst + (len(cs) - 0.35) * d + 25)
         ybot = draw_system(c, x0, ytop, xr, cs, nacc=nacc, caps=cc, dx=d, show_labels=True,
-                           final=k == len(righe) - 1, arrows=arrows, marks=mm)
+                           final=k == len(righe) - 1, arrows=arrows, marks=mm,
+                           prev=chords[i0 - 1] if i0 else None, nxt=chords[i1] if i1 < len(chords) else None)
         ytop -= line_h - top_margin
     if legend:
         draw_legend(c, x0, ybot - 10, width=total_width - 30)

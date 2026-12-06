@@ -65,7 +65,7 @@ def ks_alt(nacc):
 class Staff:
     def __init__(self, clef, ybottom):
         self.clef = clef; self.yb = ybottom
-        self.base = step('E4') if clef == 'treble' else step('G2')
+        self.base = {'treble': step('E4'), 'alto': step('F3'), 'tenor': step('D3')}.get(clef, step('G2'))
     def y(self, p):
         return self.yb + (step(p) - self.base) * H
     def rel(self, p): return step(p) - self.base
@@ -104,15 +104,17 @@ def draw_brace(c, x, ytop, ybot):
     sc = (ytop - ybot) / UPM            # il glyph è alto 1 em
     draw_glyph(c, BRACE, x - 0.277*UPM/4*sc - 0.3*S, ybot, sc)
 
-def arrow(c, x1, y1, x2, y2, color, dashed=False, lw=1.15):
+def arrow(c, x1, y1, x2, y2, color, dashed=False, lw=1.15, tip=True):
     c.saveState()
     c.setStrokeColor(color); c.setFillColor(color); c.setLineWidth(lw)
     ang = math.atan2(y2-y1, x2-x1)
-    hl = 4.6; hwid = 2.0
+    hl = 4.6 if tip else 0; hwid = 2.0
     bx, by = x2 - hl*math.cos(ang), y2 - hl*math.sin(ang)
     if dashed: c.setDash(2.2, 1.8)
     c.line(x1, y1, bx, by)
     c.setDash()
+    if not tip:     # tratto che prosegue nel sistema successivo
+        c.restoreState(); return
     p = c.beginPath()
     p.moveTo(x2, y2)
     p.lineTo(bx + hwid*math.sin(ang), by - hwid*math.cos(ang))
@@ -190,8 +192,21 @@ def layout_accs(notes, key_alt, memory):
             res[idx] = None
     return res
 
-def draw_system(c, x0, ytop, x1, chords, nacc=0, caps=None, dx=None, show_labels=True, final=True, arrows=True, marks=None, fig_gap=0):
-    """Draw grand staff system. ytop = y of top line of treble staff. Returns y of bottom of the label area."""
+def _legata(ch, nxt, k):
+    """la voce k di ch e' legata alla stessa nota di nxt (due semiminime al posto della minima)"""
+    ex = ch.get('ties', [])
+    return nxt['v'][k] == ch['v'][k] and ch.get('conn') or k in ex or VNAME[k] in ex
+
+def _ann(c, a, mx, my, col):
+    c.setFont('DVB', 6.2)
+    tw = c.stringWidth(a, 'DVB', 6.2)
+    c.setFillColor(white); c.setStrokeColor(white)
+    c.rect(mx - tw/2 - 1, my + 2.2, tw + 2, 7.2, stroke=0, fill=1)
+    c.setFillColor(col); c.drawCentredString(mx, my + 3.4, a)
+
+def draw_system(c, x0, ytop, x1, chords, nacc=0, caps=None, dx=None, show_labels=True, final=True, arrows=True, marks=None, fig_gap=0, prev=None, nxt=None):
+    """Draw grand staff system. ytop = y of top line of treble staff. Returns y of bottom of the label area.
+    prev/nxt: ultimo accordo del sistema precedente / primo del successivo, per legature e frecce a cavallo dell'a capo."""
     T = Staff('treble', ytop - 4*S)
     B = Staff('bass', ytop - 4*S - GAP - 4*S)
     draw_staff_lines(c, T, x0, x1); draw_staff_lines(c, B, x0, x1)
@@ -219,11 +234,7 @@ def draw_system(c, x0, ytop, x1, chords, nacc=0, caps=None, dx=None, show_labels
         heads = {}
         # Rileva note legate con l'accordo successivo (due semiminime legate al posto della minima)
         if i < n - 1:
-            nxt_v = chords[i+1]['v']
-            explicit_ties = ch.get('ties', [])
-            for k in range(4):
-                if nxt_v[k] == v[k] and ch.get('conn') or k in explicit_ties or VNAME[k] in explicit_ties:
-                    active_ties.append((i, i+1, k))
+            active_ties += [(i, i+1, k) for k in range(4) if _legata(ch, chords[i+1], k)]
         for st, mem, vi in ((T, memT, (0,1)), (B, memB, (2,3))):
             up_i, dn_i = vi     # up stem voice, down stem voice
             hx = {up_i: xc, dn_i: xc}
@@ -299,14 +310,14 @@ def draw_system(c, x0, ytop, x1, chords, nacc=0, caps=None, dx=None, show_labels
     if arrows:
         for i, ch in enumerate(chords[:-1]):
             if not ch.get('conn'): continue
-            nxt = chords[i+1]
+            succ = chords[i+1]
             for k in range(4):
                 (xa, ya) = info[i][k]; (xb, yb) = info[i+1][k]
                 x_start = xa + HW/2 + 2.4
                 left = info[i+1].get('accl', {}).get(k)
                 x_end = (left - 1.6) if left is not None else (xb - HW/2 - 2.4)
                 col = VCOL[VNAME[k]]
-                same = (ch['v'][k] == nxt['v'][k])
+                same = (ch['v'][k] == succ['v'][k])
                 if same:
                     if (i, i+1, k) not in tied_set:
                         arrow(c, x_start, ya, x_end, yb, col, dashed=True)
@@ -317,11 +328,30 @@ def draw_system(c, x0, ytop, x1, chords, nacc=0, caps=None, dx=None, show_labels
                 if a:
                     mx, my = (x_start + x_end)/2, (ya + yb)/2
                     if (i, i+1, k) in tied_set and get_tie_direction(k) > 0: my += 8   # sopra la legatura
-                    c.setFont('DVB', 6.2)
-                    tw = c.stringWidth(a, 'DVB', 6.2)
-                    c.setFillColor(white); c.setStrokeColor(white)
-                    c.rect(mx - tw/2 - 1, my + 2.2, tw + 2, 7.2, stroke=0, fill=1)
-                    c.setFillColor(col); c.drawCentredString(mx, my + 3.4, a)
+                    _ann(c, a, mx, my, col)
+    # a cavallo dell'a capo: la legatura arriva al bordo del rigo e riparte dopo l'armatura;
+    # la freccia esce verso il bordo a meta' altezza e rientra da li' fino alla nota
+    stv = (T, T, B, B)
+    xin = max(xe1, xe2) + 3
+    for k in range(4) if nxt is not None else ():
+        ch = chords[-1]; (xa, ya) = info[-1][k]
+        yb = stv[k].y(nxt['v'][k])
+        if _legata(ch, nxt, k):
+            draw_tie(c, xa, ya, x1 - 2, ya, direction=get_tie_direction(k), open_end=True)
+        elif arrows and ch.get('conn'):
+            arrow(c, xa + HW/2 + 2.4, ya, x1 - 2, (ya + yb)/2, VCOL[VNAME[k]], dashed=ch['v'][k] == nxt['v'][k], tip=False)
+    for k in range(4) if prev is not None else ():
+        (xb, yb) = info[0][k]
+        ya = stv[k].y(prev['v'][k])
+        if _legata(prev, chords[0], k):
+            draw_tie(c, min(xfirst - 12, xb - HW/2 - 10), yb, xb, yb, direction=get_tie_direction(k), open_start=True)
+        elif arrows and prev.get('conn'):
+            left = info[0].get('accl', {}).get(k)
+            x_end = (left - 1.6) if left is not None else (xb - HW/2 - 2.4)
+            col = VCOL[VNAME[k]]
+            arrow(c, min(xin, x_end - 8), (ya + yb)/2, x_end, yb, col, dashed=prev['v'][k] == chords[0]['v'][k])
+            a = (prev.get('ann') or {}).get(VNAME[k])
+            if a: _ann(c, a, (xin + x_end)/2, (ya + 3*yb)/4, col)
     # marks (e.g. parallel fifths): (chord_i, vA, vB, text)
     if marks:
         for (ci, va, vb, txt) in marks:

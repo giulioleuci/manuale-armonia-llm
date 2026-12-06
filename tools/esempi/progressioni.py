@@ -26,8 +26,8 @@ def specs_da(lista, lt_finale=False, tonale=True, complete=False):
     seguente contiene la nota sotto); la sensibile del V sale sulla tonica nell'ultima battuta.
     tonale: gli accordi di dominante/sensibile di Do non raddoppiano il Si."""
     sp = []
-    for i, (r, q) in enumerate(lista):
-        sp.append(spec(r, q, form='c' if complete and q in ('M', 'm', 'd') else None,
+    for i, (r, q, *inv) in enumerate(lista):   # (radice, qualita'[, rivolto])
+        sp.append(spec(r, q, inv[0] if inv else 0, form='c' if complete and q in ('M', 'm', 'd') else None,
                        lt='B' if tonale and q in ('M', '7', 'd', 'ø7') and r in ('G', 'B') else None))
     for i, s in enumerate(sp[:-1]):
         if s['sev']: s['mv'][s['sev']] = 'down'
@@ -55,12 +55,12 @@ def reale(schema, tipo):
     if tipo != 'T': out[-1] = (out[-1][0], 'M')
     return out, arr
 
-def lista_rn(lista, sp): return [rn(r, q) for r, q in lista]
+def lista_rn(lista, sp): return [rn(r, q) for r, q, *_ in lista]
 
-def sistemi(eid, sp, v, rns, subs=None, cs=8, connect_break=True, dx=70):
+def sistemi(eid, sp, v, rns, subs=None, cs=8, connect_break=True, dx=70, bars=()):
     """spezza la catena in sistemi di al piu' cs accordi (a fine modulo) -> ES[eid_a], ES[eid_b], ..."""
     n = len(sp); parti = math.ceil(n / cs); k = math.ceil(n / parti); k += k % 2
-    ch_ = [ch(list(v[i]), fig(sp[i]), rns[i], conn=(i < n-1 and (i+1) % k != 0), sub=(subs or {}).get(i),
+    ch_ = [ch(list(v[i]), fig(sp[i]), rns[i], conn=(i < n-1 and (i+1) % k != 0), sub=(subs or {}).get(i), bar=i in bars,
               ann=ann(sp[i], v[i], {sp[i]['sev']: R7}) if i < n-1 and sp[i]['sev'] else None) for i in range(n)]
     for j, a in enumerate(range(0, n, k)):
         parte = [dict(c) for c in ch_[a:a+k]]

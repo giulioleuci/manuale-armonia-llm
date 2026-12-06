@@ -108,6 +108,7 @@ def trans2(c1, c2, s1, s2, ml):
     for k in range(3):
         if abs(m2[k] - m1[k]) > ml or (m2[k] != m1[k] and not _melodic_ok(c1[k], c2[k])): return False
     if abs(m2[3] - m1[3]) > 12 or abs(m2[3] - m1[3]) in (10, 11): return False   # basso: mai salto di settima
+    if 'bd' in s2 and (m2[3] > m1[3]) - (m2[3] < m1[3]) != s2['bd']: return False   # verso imposto al basso (+1, -1, 0)
     for k in range(3):
         if m2[k+1] >= m1[k] or m2[k] <= m1[k+1]: return False   # sovrapposizione
     if check_pair(list(c1), list(c2)): return False

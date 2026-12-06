@@ -24,6 +24,15 @@ from .engrave import *      # noqa: costanti, Staff, head, draw_acc, ...
 from .engrave import S, H, HW, GSC, STEM_W, STEM_DX, STEMLEN, LEDGER_W, LEDGER_X, STAFF_W, THIN_W, THICK_W, BAR_SEP, BEAM_W
 from .glyphs import draw_glyph
 
+CLEF = {'T': 'treble', 'A': 'alto', 'N': 'tenor', 'B': 'bass'}
+
+
+def draw_clef2(c, clef, x, st):
+    if clef in ('alto', 'tenor'):
+        c.setFillColor(black); draw_glyph(c, 0xE05C, x, st.yb + (2 if clef == 'alto' else 3) * S, GSC)
+    else: draw_clef(c, clef, x, st)
+
+
 BASE = {'1': 4, '2': 2, '4': 1, '8': .5, '16': .25, '32': .125}
 REST = {4: 0xE4E3, 2: 0xE4E4, 1: 0xE4E5, .5: 0xE4E6, .25: 0xE4E7}
 FLAG = {.5: (0xE240, 0xE241), .25: (0xE242, 0xE243)}
@@ -77,7 +86,7 @@ class Layout:
     """Calcola colonne (onset), posizioni x, alterazioni e righi; poi disegna."""
     def __init__(self, sp):
         self.sp = sp
-        self.staves = {'grand': 'TB', 'treble': 'T', 'bass': 'B'}[sp.get('staves', 'grand')]
+        self.staves = {'grand': 'TB', 'treble': 'T', 'bass': 'B', 'satb': 'TANB'}[sp.get('staves', 'grand')]
         self.voices = {}      # 'T1' -> eventi
         for L in self.staves:
             for k, v in enumerate(sp.get(L, []), 1):
@@ -97,7 +106,7 @@ class Layout:
         self.acc = {}     # (voce, idx, pidx) -> (kind, colonna)
         self.pad = {t: 0 for t in times}
         for L in self.staves:
-            st = Staff('treble' if L == 'T' else 'bass', 0)
+            st = Staff(CLEF[L], 0)
             mem = {}
             for t in times:
                 if any(abs(b - t) < 1e-6 for b in bars if b > 0 and any(abs(e['t'] + e['d'] - b) < 1e-6 and e['bar'] for e in ev_all)):
@@ -111,6 +120,8 @@ class Layout:
                             for pi, p in enumerate(e['p']): notes.append(((vn, i, pi), p, st.y(p)))
                 notes.sort(key=lambda n: -n[2])
                 kinds = layout_accs([(k, p, y) for k, p, y in notes], self.kalt, mem)
+                for k, p, y in notes:
+                    if parse(p)[3] and not kinds[k]: kinds[k] = 'n'
                 cols = []
                 for k, p, y in notes:
                     kind = kinds[k]
@@ -159,10 +170,10 @@ class Layout:
         self.stf = {}
         y = top
         for L in self.staves:
-            self.stf[L] = Staff('treble' if L == 'T' else 'bass', y - 4 * S)
+            self.stf[L] = Staff(CLEF[L], y - 4 * S)
             y = y - 4 * S - self.gap
         self.x0 = x0
-        self.hasbrace = len(self.staves) == 2
+        self.hasbrace = sp.get('staves', 'grand') == 'grand'
         k = x0 + 4 + 22
         self.xk0 = k
 
@@ -186,7 +197,7 @@ def draw_score(c, sp, x0, ytop):
     last = stf[staves[-1]]
     # armatura, chiave, tempo
     xk = x0 + 4
-    for L in staves: draw_clef(c, 'treble' if L == 'T' else 'bass', xk, stf[L])
+    for L in staves: draw_clef2(c, CLEF[L], xk, stf[L])
     xk += 22
     xe = xk
     for L in staves: xe = max(xe, draw_keysig(c, lay.nacc, xk, stf[L]))
@@ -245,6 +256,7 @@ def draw_score(c, sp, x0, ytop):
                 e['dir'] = -1 if far >= mid else 1
     # beaming: gruppi di crome/semicrome nella stessa battuta di semiminima
     beam = {}
+    bg = sp.get('beamgroup', 1)
     for vn, evs in lay.voices.items():
         g = []
         def flush():
@@ -254,7 +266,7 @@ def draw_score(c, sp, x0, ytop):
         for e in evs:
             if e['rest'] or e['base'] > .5 or e['dots'] and e['base'] >= 1:
                 flush(); continue
-            if g and int(e['t'] + 1e-6) != int(g[0]['t'] + 1e-6): flush()
+            if g and int((e['t'] + 1e-6) / bg) != int((g[0]['t'] + 1e-6) / bg): flush()
             g.append(e)
         flush()
     # pass 1: coordinate teste, alterazioni, spostamenti
@@ -264,7 +276,9 @@ def draw_score(c, sp, x0, ytop):
         for i, e in enumerate(evs):
             x = X[round(e['t'], 4)]
             e['x'] = x
-            if e['rest']: continue
+            if e['rest']:
+                e['hx'] = [x]; e['y'] = [st.ly(4)]
+                continue
             e['hx'] = [x] * len(e['p']); e['y'] = [st.y(p) for p in e['p']]
             ps = e['p']; stps = [step(p) for p in ps]
             if len(ps) > 1:
@@ -507,7 +521,7 @@ def _lanes(c, lay, X, stf, staves):
 def _ref(pos, r):
     if '|' in r: r = r.split('|')[0]
     if r == 'L': return pos['L'], 0
-    m = re.match(r'^([TB]\d):(\d+)(?:\.(\d+))?$', r)
+    m = re.match(r'^([TANB]\d):(\d+)(?:\.(\d+))?$', r)
     e = pos[(m.group(1), int(m.group(2)))]
     pi = int(m.group(3) or 0)
     return e, pi
@@ -551,6 +565,23 @@ def _marks(c, lay, sp, X, stf, staves, pos):
             x, y = _pt(pos, m[1])
             c.setStrokeColor(black); c.setLineWidth(.7); c.setDash(2.2, 1.8)
             c.line(x + m[2], y + m[4], x + m[3], y + m[5]); c.setDash()
+        elif k == 'dto':   # ('dto', refNota, refTesto, dyNota, dyTesto): tratteggio dalla nota al testo sopra
+            xa, ya = _pt(pos, m[1]); xb, _ = _pt(pos, m[2]); xb += m[5] if len(m) > 5 else 0
+            c.setStrokeColor(black); c.setLineWidth(.7); c.setDash(2.2, 1.8)
+            c.line(xa, ya + m[3], xb, first.yb + 4 * S + 8 + m[4]); c.setDash()
+        elif k == 'vdash':
+            (xa, ya), (xb, yb) = _pt(pos, m[1]), _pt(pos, m[2])
+            e, _ = _ref(pos, m[1]); ya = min(e['y']) - 7
+            c.setStrokeColor(black); c.setLineWidth(.8); c.setDash(2.2, 1.8); c.line(xa, ya, xa, yb + 7); c.setDash()
+        elif k == 'vbr':   # ('vbr', refAlto, refBasso[, opts]): parentesi verticale (opts: color, side='l'|'r', dash)
+            o = m[-1] if isinstance(m[-1], dict) else {}
+            ea, pa = _ref(pos, m[1]); eb, pb = _ref(pos, m[2])
+            r = o.get('side') == 'r'
+            x = (max(ea['hx'][pa], eb['hx'][pb]) + HW + 9) if r else (min(ea['hx'][pa], eb['hx'][pb]) - HW - 9)
+            ya, yb = ea['y'][pa] + 3, eb['y'][pb] - 3; t = -5 if r else 5
+            c.setStrokeColor(o.get('color', HexColor('#a0522d'))); c.setLineWidth(1)
+            if o.get('dash'): c.setDash(2.2, 1.8)
+            c.line(x, ya, x, yb); c.line(x, ya, x + t, ya); c.line(x, yb, x + t, yb); c.setDash()
         elif k == 'slur':
             (xa, ya), (xb, yb) = _pt(pos, m[1]), _pt(pos, m[2])
             d = m[3] if len(m) > 3 else 1
@@ -567,11 +598,13 @@ def _marks(c, lay, sp, X, stf, staves, pos):
             o = m[-1] if isinstance(m[-1], dict) else {}
             (xa, _), (xb, _) = _pt(pos, m[1]), _pt(pos, m[2])
             above = m[3] == 'above'
-            y = (first.yb + 4 * S + 12 if above else last.yb - 22) + o.get('dy', 0)
+            y = ((stf[o.get('staff', staves[0])].yb + 4 * S + 12) if above else last.yb - 22) + o.get('dy', 0)
             ya = y + o.get('sl', 0); s = 1 if above else -1
             c.setStrokeColor(black); c.setLineWidth(.7)
             if not o.get('solid'): c.setDash(2.2, 1.8)
-            c.line(xa - 4, y, xb + 4, ya); c.line(xa - 4, y, xa - 4, y - s * 4); c.line(xb + 4, ya, xb + 4, ya - s * 4); c.setDash()
+            c.line(xa - 4, y, xb + 4, ya)
+            if not o.get('nt'): c.line(xa - 4, y, xa - 4, y - s * 4); c.line(xb + 4, ya, xb + 4, ya - s * 4)
+            c.setDash()
             if o.get('mid'):
                 xm = _pt(pos, o['mid'])[0]; c.line(xm, y + (ya - y) * (xm - xa) / max(1, xb - xa), xm, y + (ya - y) * (xm - xa) / max(1, xb - xa) - s * 4)
             if len(m) > 4 and isinstance(m[4], str) and m[4]:
@@ -588,8 +621,9 @@ def _marks(c, lay, sp, X, stf, staves, pos):
             (c.drawCentredString if al == 'c' else c.drawString if al == 'l' else c.drawRightString)(x, y, txt)
         elif k == 'circle':
             e, pi = _ref(pos, m[1])
-            c.setStrokeColor(black); c.setLineWidth(.7)
-            c.ellipse(e['hx'][pi] - HW, e['y'][pi] - 1.2 * H * 2 / 2 - 2, e['hx'][pi] + HW, e['y'][pi] + 1.2 * H * 2 / 2 + 2, stroke=1, fill=0)
+            c.setStrokeColor(m[4] if len(m) > 4 else black); c.setLineWidth(2.2 if len(m) > 4 else .7)
+            rx, ry = (m[2], m[3]) if len(m) > 3 else (HW, H * 1.2 + 2)
+            c.ellipse(e['hx'][pi] - rx, e['y'][pi] - ry, e['hx'][pi] + rx, e['y'][pi] + ry, stroke=1, fill=0)
         elif k == 'fermata':
             e, pi = _ref(pos, m[1])
             c.setFillColor(black); draw_glyph(c, FERMATA_ABOVE, e['x'], max(e['y']) + STEMLEN + 4 if len(m) < 3 else m[2], GSC)
@@ -603,6 +637,9 @@ def _marks(c, lay, sp, X, stf, staves, pos):
             raise ValueError('mark ignoto: ' + k)
 
 
+LIM = 560    # pt: larghezza max a scala 1 (box 455 pt / scala 0.8)
+
+
 def render_score(spec, out_path, margin=5):
     """spec = spartito o lista di spartiti sovrapposti. Scrive il PDF ritagliato."""
     rows = spec if isinstance(spec, list) else [spec]
@@ -612,6 +649,13 @@ def render_score(spec, out_path, margin=5):
     c = canvas.Canvas(raw, pagesize=(W, Hh))
     y = Hh - 70
     for sp in rows:
+        # larghezza utile del box: ridurre la spaziatura orizzontale finche' lo spartito entra (min 0.5)
+        sp = dict(sp)
+        for _ in range(4):
+            dummy = canvas.Canvas(os.path.join(tmp, 'd.pdf'), pagesize=(W, Hh))
+            xw = draw_score(dummy, sp, 15, y)[0]
+            if xw <= LIM or sp.get('wscale', 1) <= .5: break
+            sp['wscale'] = max(.5, sp.get('wscale', 1) * max(.5, (LIM - 120) / (xw - 120)))
         x1, yb, lay = draw_score(c, sp, 15, y)
         y = yb - 110 - sp.get('after', 0)
     c.showPage(); c.save()

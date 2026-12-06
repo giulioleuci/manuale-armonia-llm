@@ -367,6 +367,27 @@ Questi box raccolgono le spiegazioni fisiche e matematiche citate nei capitoli. 
 	\]
 \end{matematica}
 
+\begin{matematica}[Dal movimento del basso al movimento delle fondamentali]
+	\label{math:rivolti_progressioni}
+	Con i gradi scritti modulo 7, come nell'Approfondimento \ref{math:gruppo_z7}, la nota del basso $b$ e la fondamentale $f$ di un accordo differiscono di una quantità $r$ che dipende solo dal rivolto:
+	\[
+	f \equiv b - r \pmod 7, \qquad r = 0 \text{ (5 o 7)},\ 2 \text{ (6 o 6/5)},\ 4 \text{ (6/4 o 4/3)},\ 6 \text{ (2)}.
+	\]
+	Se il basso passa da $b_1$ a $b_2$ e i due accordi hanno i rivolti $r_1$ e $r_2$, le fondamentali si muovono di
+	\[
+	f_2 - f_1 \equiv (b_2 - b_1) + r_1 - r_2 \pmod 7 .
+	\]
+	Una progressione derivata ha i passi del basso $(p, q)$ che si alternano; se il primo accordo del modulo ha il rivolto $r_1$ e il secondo $r_2$, i passi delle fondamentali sono $(p + r_1 - r_2,\ q + r_2 - r_1)$. Qualche caso:
+	\begin{itemize}
+		\item basso che sale di grado e scende di terza, $(+1, -2)$, con 6 5 ($r_1 = 2$, $r_2 = 0$): fondamentali $(+3, -4) \equiv (+3, +3)$, quinte discendenti;
+		\item basso che scende di grado e sale di terza, $(-1, +2)$, con 5 6: fondamentali $(-3, +4) \equiv (+4, +4)$, quinte ascendenti;
+		\item basso che sale di sesta e scende di quinta, $(+5, -4)$, con 5 6: fondamentali $(+3, -2)$, quarta su e terza giù;
+		\item basso fermo e poi un grado sopra, $(0, +1)$, con 5 6: fondamentali $(-2, +3)$, terza giù e quarta su;
+		\item basso fermo e poi un grado sotto, $(0, -1)$, con 6 e 2 ($r_1 = 2$, $r_2 = 6$): fondamentali $(-4, +3) \equiv (+3, +3)$, quinte discendenti.
+	\end{itemize}
+	La somma dei due passi, cioè lo spostamento del modulo, non cambia: i rivolti ridistribuiscono il movimento tra basso e fondamentali, ma la progressione sale o scende sempre dello stesso grado a ogni modulo.
+\end{matematica}
+
 \begin{fisica}[L'energia cinetica delle progressioni ascendenti]
 	\label{phys:energia_ascendenti}
 	Le progressioni cromatiche ascendenti creano una sensazione di \textbf{accumulo di energia}, per due ragioni. Il movimento verso l'acuto è percepito di per sé come più teso. Inoltre le risoluzioni dissonanza-consonanza sono molto fitte, praticamente una per accordo: ognuna rilascia un poco di tensione, ma subito dopo si presenta una nuova dissonanza, e l'effetto netto è una \textbf{tensione crescente}.

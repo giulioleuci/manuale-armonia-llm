@@ -79,6 +79,8 @@ Negli esempi SATB le voci stanno nella zona medio-alta (`ZONA` in `tools/armonia
 
 `tools/esempi/` (`genera()`, un modulo per capitolo) costruisce questi esempi con `tools/armonia/solver.py` e `chords.py` (del motore `tools/armonia/`) e li aggiunge a `tools/esempi/dati/` in `build_esempi.py`. Le note comuni tra accordi consecutivi sono rese come semiminime legate. Il test `tests/test_esempi.py` verifica parallele/estensioni e che ogni `\musica{id}` esista.
 
+Le progressioni per movimento del basso (cap. 15 triadi, cap. 30 settime, stesse sottosezioni con riferimenti incrociati) sono in `tools/esempi/derivate.py`: tabella `PROGRESSIONI` = passi diatonici del basso con segno, ciclo di rivolti, coda cadenzale; il segno impone il verso del basso al solver (`bd` nella spec).
+
 ### Grandezza degli spartiti
 `\musica` include ogni PDF alla stessa scala (`\scalamusica` in `music_macros.tex` = `SCALA` in `tools/armonia/render_snippet.py`): un esempio più largo del box `esempio` va a capo su più sistemi (preferibilmente alle stanghette), mai rimpicciolito. `test_tutti_gli_esempi_entrano_nel_box_alla_stessa_scala` lo verifica.
 
